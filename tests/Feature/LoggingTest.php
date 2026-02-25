@@ -18,4 +18,23 @@ class LoggingTest extends TestCase
 
         self::assertTrue(true);
     }
+
+    public function testContext()
+    {
+        Log::info("Hello Info", ['name' => 'irfan']);
+        Log::info("Hello Info", ['name' => 'irfan']);
+        Log::info("Hello Info", ['name' => 'irfan']);
+
+        self::assertTrue(true);
+    }
+
+    public function testWithContext()
+    {
+        Log::withContext(['name' => 'irfan']);
+        Log::info("Hello Info");
+        Log::info("Hello Info");
+        Log::info("Hello Info");
+
+        self::assertTrue(true);
+    }
 }
