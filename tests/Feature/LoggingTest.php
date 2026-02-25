@@ -47,4 +47,15 @@ class LoggingTest extends TestCase
 
         self::assertTrue(true);
     }
+
+    public function testFileHandler()
+    {
+        $fileLogger = Log::channel('file');
+        $fileLogger->info("Hello Info");
+        $fileLogger->warning("Hello Warning");
+        $fileLogger->error("Hello Error");
+        $fileLogger->critical("Hello Critical");
+
+        self::assertTrue(true);
+    }
 }
