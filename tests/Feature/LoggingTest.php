@@ -37,4 +37,14 @@ class LoggingTest extends TestCase
 
         self::assertTrue(true);
     }
+
+    public function testChannel()
+    {
+        $slackLogger = Log::channel('slack');
+        $slackLogger->error("Hello Slack");
+
+        Log::info("Hello Laravel"); // kirim ke default channel
+
+        self::assertTrue(true);
+    }
 }
