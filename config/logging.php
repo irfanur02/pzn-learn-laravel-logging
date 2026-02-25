@@ -3,6 +3,7 @@
 use Monolog\Handler\NullHandler;
 use Monolog\Handler\StreamHandler;
 use Monolog\Handler\SyslogUdpHandler;
+use Monolog\Formatter\JsonFormatter;
 
 return [
 
@@ -106,7 +107,8 @@ return [
             'driver' => 'monolog',
             'level' => env('LOG_LEVEL', 'debug'),
             'handler' => StreamHandler::class,
-            'formatter' => env('LOG_STDERR_FORMATTER'),
+            'formatter' => \Monolog\Formatter\JsonFormatter::class,
+            // 'formatter' => env('LOG_STDERR_FORMATTER'),
             'with' => [
                 'stream' => storage_path("logs/application.log"),
             ],
